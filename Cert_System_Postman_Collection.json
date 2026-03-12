@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "Certificate Verification System API",
+    "description": "API endpoints for the Certificate Verification System backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Admin Auth",
+      "item": [
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Certificates (Admin)",
+      "item": [
+        {
+          "name": "Upload Excel",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/upload",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "upload"]
+            }
+          }
+        },
+        {
+          "name": "Get All Certificates",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/certificates",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "certificates"]
+            }
+          }
+        },
+        {
+          "name": "Delete Certificate",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/certificates/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "certificates", ":id"],
+              "variable": [
+                { "key": "id", "value": "cert_mongo_id" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Certificates (Public)",
+      "item": [
+        {
+          "name": "Get Certificate By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/certificates/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "certificates", ":id"],
+              "variable": [
+                { "key": "id", "value": "CERT123456" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Generate PDF",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"certificateId\": \"CERT123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/certificates/generate-pdf",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "certificates", "generate-pdf"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5001"
+    },
+    {
+      "key": "token",
+      "value": "your_admin_jwt_token_here"
+    }
+  ]
+}
